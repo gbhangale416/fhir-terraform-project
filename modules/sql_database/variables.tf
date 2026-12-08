@@ -1,0 +1,13 @@
+variable "resource_group_name" { type = string }
+variable "location" { type = string }
+variable "sql_server_name" { type = string }
+variable "sql_database_name" { type = string }
+variable "sql_database_sku_name" { type = string }
+variable "sql_database_min_capacity" { type = number }
+variable "sql_database_auto_pause_delay" { type = number }
+variable "sql_database_max_size_gb" { type = number }
+variable "tenant_id" { type = string }
+variable "private_endpoint_enabled" { type = bool }
+variable "private_endpoint_subnet_id" { type = string }
+variable "sql_private_dns_zone_id" { type = string }
+variable "tags" { type = map(string) }
