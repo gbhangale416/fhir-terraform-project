@@ -1,0 +1,9 @@
+variable "resource_group_name" { type = string }
+variable "location" { type = string }
+variable "virtual_network_name" { type = string }
+variable "virtual_network_address_space" { type = list(string) }
+variable "app_integration_subnet_name" { type = string }
+variable "app_integration_subnet_prefixes" { type = list(string) }
+variable "private_endpoint_subnet_name" { type = string }
+variable "private_endpoint_subnet_prefixes" { type = list(string) }
+variable "tags" { type = map(string) }
