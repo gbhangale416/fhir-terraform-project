@@ -1,0 +1,52 @@
+# Set your subscription ID, or omit it when `az account set` is already configured.
+subscription_id = "00000000-0000-0000-0000-000000000000"
+# tenant_id = "00000000-0000-0000-0000-000000000000"
+
+resource_group_name = "rg-fhir-poc-westus2"
+location            = "West US 2"
+environment         = "poc"
+
+# Must be globally unique across Azure App Service.
+fhir_service_name = "fhir-poc-westus2-001"
+app_service_plan_name = "asp-fhir-poc-westus2"
+app_service_sku_name  = "B3"
+app_service_instance_count = 1
+
+fhir_version   = "R4"
+# For repeatable deployments, replace latest with a tested Microsoft release tag.
+fhir_image_tag = "latest"
+
+sql_server_name                       = "sql-fhir-poc-001"
+sql_database_name                     = "FHIRR4"
+sql_database_sku_name                 = "GP_S_Gen5_1"
+sql_database_min_capacity             = 0.5
+sql_database_auto_pause_delay_minutes = 60
+sql_database_max_size_gb              = 128
+
+key_vault_name = "kv-fhir-poc-001"
+# Set to your Terraform runner's public IPv4 address in CIDR notation.
+# Example: "203.0.113.10/32". If running from a VM/agent inside the VNet, leave null.
+terraform_runner_ip = "203.0.113.10/32"
+key_vault_public_network_access_enabled = true
+
+enable_private_endpoints = true
+virtual_network_name = "vnet-fhir-poc"
+virtual_network_address_space = ["10.10.0.0/16"]
+app_integration_subnet_name = "snet-appservice-integration"
+app_integration_subnet_prefixes = ["10.10.1.0/24"]
+private_endpoint_subnet_name = "snet-private-endpoints"
+private_endpoint_subnet_prefixes = ["10.10.2.0/24"]
+
+# Leave both empty only for a strictly private, isolated POC with no API authentication.
+# For a secured API, supply the exact Entra authority and expected token audience.
+fhir_authentication_authority = ""
+fhir_authentication_audience  = ""
+
+log_analytics_workspace_name = "law-fhir-poc-westus2"
+application_insights_name    = "appi-fhir-poc-westus2"
+log_retention_days            = 30
+
+tags = {
+  Owner       = "FHIR-POC"
+  CostCenter  = "POC"
+}
